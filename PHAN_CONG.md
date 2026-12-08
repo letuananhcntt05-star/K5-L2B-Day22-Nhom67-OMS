@@ -2,7 +2,11 @@
 
 > Mọi người `git pull` rồi đọc file này trước khi làm. Đọc kỹ thêm: [STUDENT_LAB.md](STUDENT_LAB.md), [docs/GUIDELINE.md](docs/GUIDELINE.md), [RUBRIC.md](RUBRIC.md).
 >
-> Ký hiệu `wXX`: ca sáng là `d22_waXX.jpg`, ca chiều là `d22_wbXX.jpg`.
+> **Nhóm học ca chiều → gói `class-b-student`, ảnh `d22_wb01.jpg`–`d22_wb20.jpg`.** Trong file này `wXX` = `d22_wbXX.jpg`. Task CVAT đặt tên `class-b-Nhom67-...`.
+>
+> Lấy `class-b-student.zip` từ trưởng nhóm, giải nén **cạnh** thư mục repo (không giải nén vào trong repo), rồi từ gốc repo chạy:
+> `python -m oms_lab install-pack --pack "../class-b-student"` (sửa đường dẫn nếu để chỗ khác).
+> **Không commit** ảnh `d22_wb*.jpg`, zip hay `data/prelabels/` (đã có trong `.gitignore`).
 
 ## Tóm tắt
 
@@ -72,6 +76,10 @@ Kiểm tra tính độc lập: người gán lần 2 luôn **khác** người g�
 ## 4. `HoaNguyen1903` — Người C
 
 - **OMS lượt 1:** job 3 + job 4 của task OMS chính, `w11`–`w20`. Ảnh đã có prelabel từ `work_noisy.xml` **cố ý sai** → sửa theo ảnh và guideline (ghế, tuổi, belt, box thiếu/thừa, `can_review`, `occluded`). Không giữ nguyên prelabel.
+  - Checker đã bắt được (nhưng **chưa phải tất cả lỗi** — checker không phát hiện người/ghế trẻ bị thiếu box, sai tuổi, box lệch… phải nhìn ảnh từng tấm):
+    - `d22_wb11.jpg`: box có `seat=S1` → ghế không tồn tại trên camera này (`E_SEAT_LAYOUT`).
+    - `d22_wb12.jpg`, `d22_wb19.jpg`: box person thiếu `belt` (`E_SCHEMA`).
+    - `d22_wb14.jpg`: 2 person cùng ghế `S3` (`R_DUP_SEAT`) → xem ảnh: người lớn bế trẻ thì giữ, nếu không thì sửa ghế/xóa box thừa.
 - **Gán độc lập lần 2:**
   - task OMS-double: `w08` (từ ảnh trống, không xem bản Người B);
   - task Pose-double: `w08`, `w13`, `w20` (không xem pose của Người B).
