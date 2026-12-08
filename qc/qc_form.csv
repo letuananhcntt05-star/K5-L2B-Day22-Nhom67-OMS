@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,yes,"Đã kiểm trực quan 20 ảnh d22_wb01.jpg–d22_wb20.jpg; tổng 20 box person (12 adult, 8 child), đã bổ sung đủ trẻ bị thiếu trong prelabel (wb13, wb17, wb18, wb20) và xóa box trùng (wb14).",nmduc2504
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,"Tổng 15 box child_seat gồm cả ghế trống (wb06, wb07, wb09, wb16, wb17 S5, wb18 S5, wb20 S3); đã thêm child_seat S5 bị thiếu ở wb15 và mở rộng bbox child_seat S5 tối ở wb18.",nmduc2504
+3,Seat đúng seat map và trùng ghế có lý do?,yes,20/20 ảnh chỉ dùng S3 và S5 theo zoe_rear_v1 (0 lỗi E_SEAT_LAYOUT); sửa box S1 ở wb11 thành S3; 0 ca R_DUP_SEAT (child_seat và person cùng ghế là hợp lệ).,nmduc2504
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"8/8 box trẻ ngồi trong ghế trẻ/nôi (wb04, wb05, wb08, wb13, wb15, wb17, wb18, wb20) đều gắn age=child và bật can_review=true (0 lỗi R_CHILD_REVIEW_FLAG).",nmduc2504
+5,Belt khớp bằng chứng nhìn thấy?,yes,"16 box person không có dây chéo vai-hông rõ ràng gán not_fastened; 4 ca quá tối/khuất (wb01, wb02, wb05, wb13 sau khi chốt đối chiếu) gán belt=unknown.",nmduc2504
+6,Item đủ cỡ và không phải bộ phận xe?,yes,"6 box item (wb10 S3/S5, wb12 S5, wb13 S5, wb16 S3, wb19 S3) đều là balo/túi/thùng hàng với cạnh ngắn 156–243 px (>= 20 px, 0 cảnh báo R_SMALL_ITEM); không gán tựa đầu hay khóa dây.",nmduc2504
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,"Đã rà soát toàn bộ 41 box, bật occluded=1 cho các box bị cắt tại biên ảnh hoặc child_seat bị trẻ che (wb06–wb09, wb11–wb15, wb17–wb20) và mở rộng bbox child_seat S5 ở wb18.",nmduc2504
+8,Đã lưu và export XML đủ thuộc tính?,yes,"Đã xuất đủ 4 file CVAT 1.1 XML (exports/before và exports/after cho OMS 20 ảnh và Pose 8 ảnh), chạy strip-metadata, check (0 ERROR) và đối chiếu pose (10/10 IN_SCOPE).",nmduc2504

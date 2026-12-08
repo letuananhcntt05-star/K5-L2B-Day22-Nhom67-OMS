@@ -45,23 +45,48 @@ Bộ dữ liệu có ba giới hạn (theo [docs/DECISIONS.md](../../docs/DECISI
 
 ## Before/after và ca khó
 
-_(Reviewer nmduc2504 điền.)_ Ghi tên ảnh, mã annotation khi có, bất đồng giữa hai lượt gán và cách reviewer xử lý. Nêu trường hợp pose chưa đủ scope kèm bằng chứng.
+**So sánh số liệu qua các mốc kiểm tra** (nguồn `reports/noisy/summary.json`, `reports/before/summary.json`, `reports/after/summary.json`, `reports/compare/compare.json`):
 
-Gợi ý nguồn số liệu:
+| Mốc | Ảnh | Box | Pose | `ERROR` | `REVIEW` | Ghi chú |
+|---|---:|---:|---:|---:|---:|---|
+| Prelabel gốc (`work_noisy.xml`, `w11`–`w20`) | 10 | 19 | 0 | 3 | 1 | `E_SEAT_LAYOUT` (`wb11` S1), 2 `E_SCHEMA` thiếu `belt` (`wb12`, `wb19`), `R_DUP_SEAT` (`wb14` S3) |
+| `exports/before/` (lượt 1: A + B + C) | 20 | 41 | 10 | 0 | 8 | 8 `R_PENDING` (`can_review=true` cho 8 trẻ); hết lỗi schema nhưng còn bất đồng `occluded`, `belt`, bbox tối và pose |
+| `exports/after/` (sau review & đối chiếu) | 20 | 41 | 10 | 0 | 8 | Chỉ còn 8 `R_PENDING` đã xác nhận trên 8 trẻ (`wb04, 05, 08, 13, 15, 17, 18, 20`); 0 `R_CHILD_REVIEW_FLAG`, 0 `R_DUP_SEAT`, 0 `R_SCOPE` |
 
-- `reports/before/summary.json` và `reports/after/summary.json`;
-- `reports/compare/`;
-- `reports/double/oms/disagreements.csv` và `reports/double/pose/disagreements.csv` (do `src/double_check.py` tạo).
+Chi tiết tiền xử lý prelabel gốc (`work_noisy.xml`, 10 ảnh, 19 box, **3 ERROR, 1 REVIEW**) đã được Người C xử lý ở lượt 1:
 
-Kết quả checker trên prelabel gốc (baseline trước khi sửa), lệnh ở mục 4: 10 ảnh, 19 box, **3 ERROR, 1 REVIEW**.
+- `d22_wb11.jpg`: sửa `E_SEAT_LAYOUT` (box gán ghế `S1` → `S3`) và bổ sung box `person` thiếu ở `S5`.
+- `d22_wb12.jpg` và `d22_wb19.jpg`: bổ sung `belt=not_fastened` cho `person` (hết `E_SCHEMA`), đổi nhầm lớp `person` → `item` cho thùng carton (`wb12` S5) và balo đỏ (`wb19` S3).
+- `d22_wb14.jpg`: kiểm ảnh gốc xác nhận chỉ có 1 người lớn ở `S3` (`R_DUP_SEAT`), xóa box trùng và đặt `belt=not_fastened`.
+- Các lỗi thiếu box không do checker báo (`wb13, wb17, wb18, wb20` thiếu trẻ/child_seat; `wb15` thiếu `child_seat` S5 và gán nhầm `age=adult`; `wb16` S3 nhầm balo thành `person`) đều đã được phát hiện và sửa ở bản `before`.
 
-- `d22_wb11.jpg`: `E_SEAT_LAYOUT`, box gán ghế S1.
-- `d22_wb12.jpg` và `d22_wb19.jpg`: `E_SCHEMA`, person thiếu `belt`.
-- `d22_wb14.jpg`: `R_DUP_SEAT`, 2 person cùng ghế S3.
+**Đối chiếu hai lượt gán độc lập (`src/double_check.py`):**
+
+1. **OMS (`reports/double/oms/disagreements.csv` — 5 ảnh `wb08, wb11, wb13, wb15, wb17`, 14/14 cặp box khớp, 0 box thừa/thiếu, 4 bất đồng):**
+   - `d22_wb11.jpg` (`faf3e914a3845084-b1` S3 và `faf3e914a3845084-b2` S5): bất đồng `occluded False ≠ True`. Trên ảnh gốc, phần chân dưới của cả hai hành khách bị cắt tại cạnh dưới `y=640` → Reviewer cập nhật `occluded=1` theo lượt 2 (A).
+   - `d22_wb13.jpg` (`b3c031e8f6ed0651-b2` `child_seat` S3): bất đồng `occluded False ≠ True`. Nôi trẻ bị trẻ che phía trước và bị cắt tại cạnh trái/dưới ảnh → cập nhật `occluded=1`.
+   - `d22_wb13.jpg` (`b3c031e8f6ed0651-b1` `person` S3): bất đồng `belt not_fastened ≠ unknown`. Ảnh gốc vùng nôi ở `S3` rất tối, không đủ căn cứ nhìn rõ dây chéo vai–hông trên thân trẻ → chốt `belt=unknown` theo quy ước calibration.
+2. **Pose 17 (`reports/double/pose/disagreements.csv` — 3 ảnh `wb08, wb13, wb20`, 4/4 cặp skeleton khớp, 0 đảo trái/phải ảnh, 4 bất đồng):**
+   - `d22_wb08.jpg` S3 (`845c2db7baf30990-p1`): khác trạng thái vai/khuỷu trái ảnh `7, 9` (`visible` ở B vs `occluded` ở C) và lệch hông/gối `12(24px), 13(23px), 14(23px)`. Kiểm tra ảnh phóng to cho thấy tay trái ảnh hạ tự nhiên xuống đùi và lộ rõ vai `7`, khuỷu `9` (trong khi tay kia vắt ngang trước ngực đến `10`), nên giữ `7, 9` là `visible` và chỉnh khớp hông `12, 13` về đúng đường cạp quần `(323, 405)` và `(266, 400)`.
+   - `d22_wb08.jpg` S5 (`845c2db7baf30990-p2`): lệch hông `12(40px), 13(57px)` và vai `6(12px)`. Đối chiếu ảnh xác nhận bản lượt 1 của Người B đặt `12, 13` đúng thắt lưng/cạp quần (bản lượt 2 đặt cao lên giữa thân) → giữ bản lượt 1.
+   - `d22_wb13.jpg` S3 (`b3c031e8f6ed0651-p1`): khác trạng thái `4, 5, 6, 7` và lệch `11–17 px` ở một số khớp do ảnh rất tối. Tai phải ảnh `4` khuất phía tối giữ `outside`; tai trái ảnh `5` và hai vai `6, 7` nằm trong bóng tối sâu của nôi chuyển `occluded` (`13 visible, 3 occluded, 1 outside` → vẫn `IN_SCOPE`).
+   - `d22_wb20.jpg` S5 (`899305b791615060-p1`): lệch hông/gối/cổ chân `12–28 px`. Đối chiếu ảnh xác nhận bản lượt 1 của Người B đặt khớp hông `12, 13` và gối `14, 15` chính xác hơn (bản lượt 2 đặt gối `15` lên giữa đùi, lệch 28 px) → giữ bản lượt 1.
+
+**Ca khó và chỉnh sửa trực quan bổ sung của Reviewer (từ `before` → `after`):**
+
+- `d22_wb18.jpg` (`child_seat` S5, `7056a4b8651142f5-b1`): khi tăng sáng ảnh kiểm tra vùng tối bên phải, Reviewer phát hiện ghế trẻ trên `S5` kéo rộng tới `x=915`, trong khi bản sửa trước đó thu hẹp còn `[569, 178, 859, 640]`. Đã mở rộng lại bbox thành `[562, 173, 915, 640]` và bật `occluded=1`.
+- Chuẩn hóa `occluded=1` cho toàn bộ các box bị cắt tại biên khung hình (`y=640`, `x=0`, `x=960`) hoặc `child_seat` bị trẻ ngồi che khuất trên `wb06`–`wb09`, `wb11`–`wb15`, `wb17`–`wb20` (trừ `child_seat` S5 trống hoàn toàn trong khung ở `wb16`, `wb17`).
+- **Tình trạng scope Pose 17 (8 ảnh, 10 skeleton):** Toàn bộ **10/10 skeleton đều đạt `IN_SCOPE`** (0 `UNCERTAIN_SCOPE`, 0 `OUT_OF_SCOPE`, `R_SCOPE = 0`). Ca khó/ít điểm visible nhất là `d22_wb01.jpg` S3 (`e8e680bd647e83b3-p1`: 8 `visible`, 5 `occluded` vùng đầu `1–5` do cabin tối, 4 `outside` chân `14–17`), `d22_wb05.jpg` S3 (`34a27eb5dca8b327-p1`: 12 `visible`, 5 `occluded` vùng đầu `1–5` do tay cầm nôi che ngang) và `d22_wb13.jpg` S3 (`b3c031e8f6ed0651-p1`: 13 `visible`, 3 `occluded` `[5, 6, 7]`, 1 `outside` `[4]` do nôi tối).
 
 ## QC và quyết định bàn giao
 
-_(Reviewer nmduc2504 điền.)_ Liên kết [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Ghi Release, Hold hoặc Rework cùng căn cứ theo [rubric](../../RUBRIC.md#release-hold-và-rework).
+- **Phiếu QC 4:** [qc/qc_form.csv](../../qc/qc_form.csv) — đã kiểm và điền đủ 8/8 mục đều đạt **`yes`**, kèm bằng chứng ảnh/ID cụ thể bởi `nmduc2504`.
+- **Review log:** [qc/review_log.csv](../../qc/review_log.csv) — 25 dòng ghi nhận đầy đủ 4 lỗi prelabel gốc, 8 bất đồng từ 2 lượt gán độc lập (4 OMS, 4 Pose), các ca sửa trực quan (`wb18` S5 bbox, chuẩn hóa `occluded`) và xác nhận 8 ca `R_PENDING` (`can_review=true` cho trẻ).
+- **Quyết định đề xuất theo [RUBRIC.md](../../RUBRIC.md#release-hold-và-rework):** **Release** cho gói dữ liệu nhãn `exports/after/oms.xml` và `exports/after/pose.xml` (cần hoàn tất cập nhật Họ tên/MSSV còn thiếu trong `TEAM.md` và tên tệp báo cáo cá nhân ở bước nộp CP4).
+  - **Căn cứ kỹ thuật:**
+    1. **0 `ERROR`** trên cả `exports/after/oms.xml` (20 ảnh, 41 box: 20 `person`, 15 `child_seat`, 6 `item`) và `exports/after/pose.xml` (8 ảnh, 10 skeleton, 100% `IN_SCOPE`, khớp 100% thuộc tính `seat` với box `person`).
+    2. **Không vi phạm tiêu chí Rework:** không bỏ sót trẻ hay `child_seat` trống (8/8 trẻ đều có `age=child` và bật `can_review=true`, 0 `R_CHILD_REVIEW_FLAG`), không dùng `S1`/`S2` (0 `E_SEAT_LAYOUT`), không trùng ghế sai quy ước (0 `R_DUP_SEAT`), không có `item` dưới 20 px (cạnh ngắn 156–243 px, 0 `R_SMALL_ITEM`).
+    3. **Đã đối chiếu độc lập 2 lượt và kiểm tra trực quan 100% ảnh (kể cả tăng sáng ảnh tối):** toàn bộ bất đồng về `occluded`, `belt=unknown` trong vùng tối (`wb13`), bbox ghế tối (`wb18`) và khớp pose (`wb08`, `wb13`, `wb20`) đều đã được chốt và ghi vết đầy đủ trong `qc/review_log.csv`.
 
 ## Phân công và lệnh chạy lại
 
