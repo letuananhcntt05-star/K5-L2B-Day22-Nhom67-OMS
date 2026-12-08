@@ -19,7 +19,7 @@
       <attribute name="seat">S3</attribute>
       <attribute name="age">child</attribute>
       <attribute name="belt">not_fastened</attribute>
-      <attribute name="can_review">false</attribute>
+      <attribute name="can_review">true</attribute>
     </box>
     <box label="person" source="manual" occluded="0" xtl="537.55" ytl="175.62" xbr="804.75" ybr="640.00" z_order="0">
       <attribute name="seat">S5</attribute>
