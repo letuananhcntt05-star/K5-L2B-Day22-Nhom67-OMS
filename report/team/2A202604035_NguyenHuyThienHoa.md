@@ -32,5 +32,6 @@
 
 - Ảnh đã xử lý: `d22_wb08.jpg`, `d22_wb11.jpg`–`d22_wb20.jpg`
 - Prelabel đầu vào và kết quả kiểm tra: `data/prelabels/work_noisy.xml`, `reports/noisy/issues.csv`
+- File export đã tách sạch metadata: `annotations/nguoi-c/before-C-oms.xml` (`wb11`–`wb20`), `annotations/nguoi-c/double-C-oms.xml` (`wb08`), `annotations/nguoi-c/double-C-pose.xml` (`wb08`, `wb13`, `wb20`)
 - Task CVAT: `class-b-Nhom67-OMS` (job 3–4), `class-b-Nhom67-OMS-double` (`d22_wb08.jpg`), `class-b-Nhom67-Pose-double` (`d22_wb08.jpg`, `d22_wb13.jpg`, `d22_wb20.jpg`)
 - Tài liệu báo cáo cá nhân: `report/team/2A202604035_NguyenHuyThienHoa.md`
