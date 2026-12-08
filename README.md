@@ -6,6 +6,8 @@ Nhóm thực hành gán box, thuộc tính ghế và pose 17 điểm trong CVAT.
 
 Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). Nộp URL fork public của nhóm theo [hướng dẫn nộp bài](SUBMISSION.md#tên-repo-nộp).
 
+> **Nhóm 67: đọc [PHAN_CONG.md](PHAN_CONG.md) để biết việc của từng người.**
+
 | Tài liệu | Việc |
 |---|---|
 | [STUDENT_LAB.md](STUDENT_LAB.md) | đề bài 3–4 giờ, nhóm 4–5 người |
