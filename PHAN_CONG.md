@@ -51,13 +51,13 @@ Kiểm tra tính độc lập: người gán lần 2 luôn **khác** người g�
 
 ## 1. `letuananhcntt05-star` — Trưởng nhóm (setup, tài liệu, nộp bài)
 
-- Fork + cài đặt repo, kiểm tra pytest/preflight. ✅
-- Điền [TEAM.md](TEAM.md) (thông tin nhóm + bảng 5 thành viên theo MSSV mọi người gửi).
-- [report/team/group_report.md](report/team/group_report.md): mục **1. Seat map và bộ dữ liệu** và mục **4. Phân công và lệnh chạy lại**.
-- Chuẩn bị script chạy toàn bộ lệnh tự kiểm (`normalize` → `check` → `compare`) cho Reviewer.
-- Bonus (`src/`): công cụ so sánh 2 lượt gán độc lập, xuất bất đồng đúng format review log, có test.
-- CP4: `strip-metadata`, `verify-submission`, kiểm `git diff --cached --name-only`, commit, tag `day22-submission`, push tag, kiểm tra fork ở cửa sổ ẩn danh.
-- Báo cáo cá nhân của mình.
+- ✅ Fork + cài đặt repo, kiểm tra pytest/preflight, cài gói `class-b-student`, commit `qc/pack_manifest.jsonl`.
+- ✅ [TEAM.md](TEAM.md): đã điền thông tin nhóm. **Còn thiếu họ tên + MSSV của 4 bạn**, gửi cho trưởng nhóm.
+- ✅ [report/team/group_report.md](report/team/group_report.md): mục **1. Seat map và bộ dữ liệu** và mục **4. Phân công và lệnh chạy lại**.
+- ✅ Script chạy toàn bộ lệnh tự kiểm: `python scripts/run_checks.py` (thêm `--verify` ở CP4).
+- ✅ Bonus: [src/double_check.py](src/double_check.py), so 2 lượt gán độc lập, xuất bất đồng đúng cột review log, có test. Hướng dẫn ở [src/README.md](src/README.md).
+- ✅ Báo cáo cá nhân.
+- ⏳ CP4: `strip-metadata`, `verify-submission`, kiểm `git diff --cached --name-only`, commit, tag `day22-submission`, push tag, kiểm tra fork ở cửa sổ ẩn danh.
 
 ## 2. `ptt07042005` — Người A
 
@@ -101,7 +101,7 @@ Giao job: OMS job1 → A, job2 → B, job3+4 → C; Pose job1 → A, job2 → B;
 **CP3 – Review:**
 
 1. Khi A, B, C xong lượt 1: **export ngay** task chính → `exports/before/oms.xml`, `exports/before/pose.xml` (Export task dataset → CVAT for images 1.1, tắt Save images). Export 2 task double → để ở `work/double/` (không commit).
-2. Chạy checker trên `before` (lệnh ở [Lệnh tự kiểm](STUDENT_LAB.md#lệnh-tự-kiểm)), đối chiếu bản lượt 1 với bản lượt 2 trên 5 ảnh OMS + 3 ảnh pose, xem lại ảnh gốc, chốt và **sửa trong task chính**.
+2. Lưu export 2 task double thành `work/double/oms.xml` và `work/double/pose.xml`, rồi chạy `python scripts/run_checks.py`. Script chạy checker trên `before` và công cụ so 2 lượt gán. Danh sách bất đồng nằm ở `reports/double/oms/disagreements.csv` và `reports/double/pose/disagreements.csv`, đúng cột của review log. Mở ảnh gốc, chốt và **sửa trong task chính**.
 3. Xử lý mọi `ERROR`, `R_CHILD_REVIEW_FLAG` (bật `can_review` cho trẻ đã xác nhận) và giải thích các `REVIEW` còn lại.
 4. Export bản sau sửa → `exports/after/oms.xml`, `exports/after/pose.xml`; chạy checker `after` + `compare`.
 5. Điền `qc/qc_form.csv` (copy từ `data/templates/qc_form.csv`, đủ 8 câu yes/no/N/A + bằng chứng + người kiểm).
