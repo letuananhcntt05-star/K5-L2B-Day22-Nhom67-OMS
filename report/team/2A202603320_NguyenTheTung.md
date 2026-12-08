@@ -24,7 +24,7 @@
 ## Bằng chứng
 
 - Các XML đã loại metadata: [OMS](../../annotations/nguoi-b/before-B-oms.xml), [Pose](../../annotations/nguoi-b/before-B-pose.xml), [OMS độc lập](../../annotations/nguoi-b/double-B-oms.xml). Đây là các bản riêng, chưa phải XML gộp của nhóm.
-- Task local tương ứng: OMS id 77/job 38, Pose id 78/job 39, OMS-double id 79/job 40.
+- Mã gói ảnh: `class-b-student` (ca chiều, các ảnh có tiền tố `d22_wb`).
 - Pose: `845c2db7baf30990-p1`, `845c2db7baf30990-p2`, `5adaf6423f2118eb-p1`, `b3c031e8f6ed0651-p1`, `899305b791615060-p1`.
 - Tự kiểm: dùng `python -m oms_lab normalize` với `work/images.jsonl`, sau đó `python -m oms_lab check` trên từng bản; kết quả cục bộ nằm trong `reports/nguoi-b-oms`, `reports/nguoi-b-pose`, `reports/nguoi-b-double` (không commit).
 - Reviewer cần đối chiếu hai lượt, ghi quyết định vào `qc/review_log.csv` và gộp các bản trước/sau theo hướng dẫn nộp.
