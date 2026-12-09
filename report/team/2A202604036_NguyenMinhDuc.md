@@ -1,6 +1,8 @@
 # Báo cáo cá nhân Day 22 OMS
 
-- **GitHub:** `nmduc2504` (lưu ý: đổi tên tệp này thành `<MSSV>_<HoTenKhongDau>.md` khớp với [TEAM.md](../../TEAM.md) trước khi nộp CP4)
+- **Họ tên:** Nguyễn Minh Đức
+- **MSSV:** `2A202604036`
+- **GitHub:** `nmduc2504`
 - **Nhóm:** 67 — K5 L2B (ca chiều, gói `class-b-student`)
 - **Vai trò:** **Reviewer** — tạo task CVAT, đối chiếu hai lượt gán độc lập, QC 4, review log, export before/after, viết mục 2 và 3 báo cáo nhóm
 

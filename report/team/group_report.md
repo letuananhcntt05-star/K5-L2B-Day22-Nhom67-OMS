@@ -82,7 +82,7 @@ Chi tiết tiền xử lý prelabel gốc (`work_noisy.xml`, 10 ảnh, 19 box, *
 
 - **Phiếu QC 4:** [qc/qc_form.csv](../../qc/qc_form.csv) — đã kiểm và điền đủ 8/8 mục đều đạt **`yes`**, kèm bằng chứng ảnh/ID cụ thể bởi `nmduc2504`.
 - **Review log:** [qc/review_log.csv](../../qc/review_log.csv) — 25 dòng ghi nhận đầy đủ 4 lỗi prelabel gốc, 8 bất đồng từ 2 lượt gán độc lập (4 OMS, 4 Pose), các ca sửa trực quan (`wb18` S5 bbox, chuẩn hóa `occluded`) và xác nhận 8 ca `R_PENDING` (`can_review=true` cho trẻ).
-- **Quyết định đề xuất theo [RUBRIC.md](../../RUBRIC.md#release-hold-và-rework):** **Release** cho gói dữ liệu nhãn `exports/after/oms.xml` và `exports/after/pose.xml` (cần hoàn tất cập nhật Họ tên/MSSV còn thiếu trong `TEAM.md` và tên tệp báo cáo cá nhân ở bước nộp CP4).
+- **Quyết định đề xuất theo [RUBRIC.md](../../RUBRIC.md#release-hold-và-rework):** **Release** cho gói dữ liệu nhãn `exports/after/oms.xml` và `exports/after/pose.xml` (đã hoàn tất đủ 5/5 thành viên trong [TEAM.md](../../TEAM.md), 5/5 báo cáo cá nhân, dọn tệp trung gian ngoài phạm vi nộp và vượt qua `oms_lab verify-submission` ở CP4).
   - **Căn cứ kỹ thuật:**
     1. **0 `ERROR`** trên cả `exports/after/oms.xml` (20 ảnh, 41 box: 20 `person`, 15 `child_seat`, 6 `item`) và `exports/after/pose.xml` (8 ảnh, 10 skeleton, 100% `IN_SCOPE`, khớp 100% thuộc tính `seat` với box `person`).
     2. **Không vi phạm tiêu chí Rework:** không bỏ sót trẻ hay `child_seat` trống (8/8 trẻ đều có `age=child` và bật `can_review=true`, 0 `R_CHILD_REVIEW_FLAG`), không dùng `S1`/`S2` (0 `E_SEAT_LAYOUT`), không trùng ghế sai quy ước (0 `R_DUP_SEAT`), không có `item` dưới 20 px (cạnh ngắn 156–243 px, 0 `R_SMALL_ITEM`).

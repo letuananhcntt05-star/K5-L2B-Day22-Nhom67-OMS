@@ -52,12 +52,12 @@ Kiểm tra tính độc lập: người gán lần 2 luôn **khác** người g�
 ## 1. `letuananhcntt05-star` — Trưởng nhóm (setup, tài liệu, nộp bài)
 
 - ✅ Fork + cài đặt repo, kiểm tra pytest/preflight, cài gói `class-b-student`, commit `qc/pack_manifest.jsonl`.
-- ✅ [TEAM.md](TEAM.md): đã điền thông tin nhóm. **Còn thiếu họ tên + MSSV của 4 bạn**, gửi cho trưởng nhóm.
+- ✅ [TEAM.md](TEAM.md): đã điền đủ họ tên + MSSV của cả 5 thành viên.
 - ✅ [report/team/group_report.md](report/team/group_report.md): mục **1. Seat map và bộ dữ liệu** và mục **4. Phân công và lệnh chạy lại**.
 - ✅ Script chạy toàn bộ lệnh tự kiểm: `python scripts/run_checks.py` (thêm `--verify` ở CP4).
 - ✅ Bonus: [src/double_check.py](src/double_check.py), so 2 lượt gán độc lập, xuất bất đồng đúng cột review log, có test. Hướng dẫn ở [src/README.md](src/README.md).
 - ✅ Báo cáo cá nhân.
-- ⏳ CP4: `strip-metadata`, `verify-submission`, kiểm `git diff --cached --name-only`, commit, tag `day22-submission`, push tag, kiểm tra fork ở cửa sổ ẩn danh.
+- ✅ CP4: đã dọn tệp trung gian ngoài phạm vi nộp, chạy `strip-metadata`, `verify-submission`, commit và gắn tag `day22-submission`.
 
 ## 2. `ptt07042005` — Người A
 
